@@ -1,0 +1,4 @@
+__pycache__/
+online_generation/.runs/
+/sample_display_video/video_and_gsply/gsply/*.ply
+!/sample_display_video/video_and_gsply/gsply/*_preview.ply
