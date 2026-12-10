@@ -14,7 +14,7 @@ python server.py --port 8765 --gpu 0
 
 服务端使用 Python 标准库。在线生成默认调用同级 `gaussiandreamer` 项目和 `/usr/local/miniconda/envs/gaussiandreamer/bin/python` 环境。项目路径、环境和 GPU 编号可通过 `--project`、`--python` 和 `--gpu` 指定。默认优化至第 2,400 步并渲染 120 个视角。使用 NPZ 联合先验的场景沿用模型第 1,200 步的起点。用 `python server.py --help` 查看参数。
 
-在线 CLIP 评估沿用 GaussianDreamer 的 `threestudio/systems/multi_view_clip_score.py`。渲染图缩放至 512 × 512 后，经 TorchMetrics 逐张评分，将分数除以 100 后取平均。运行评估的 Python 环境需包含 `torchmetrics`。
+在线 CLIP 评估沿用 GaussianDreamer 的 `threestudio/systems/multi_view_clip_score.py`。渲染图缩放至 1024 × 1024 后，经 TorchMetrics 逐张评分，将分数除以 100 后取平均。运行评估的 Python 环境需包含 `torchmetrics`。
 
 ## 模块与数据
 

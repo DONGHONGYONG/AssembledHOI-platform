@@ -19,9 +19,9 @@ def evaluate(model_path, frames, prompt):
     if not images:
         raise ValueError("No rendered views are available for evaluation")
 
-    # Keep the 512 px bilinear resize and uint8 input from multi_view_clip_score.py.
+    # Resize each rendered view to the 1024 × 1024 evaluation resolution.
     preprocess = transforms.Compose([
-        transforms.Resize((512, 512), transforms.InterpolationMode.BILINEAR),
+        transforms.Resize((1024, 1024), transforms.InterpolationMode.BILINEAR),
         transforms.ToTensor(),
     ])
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
