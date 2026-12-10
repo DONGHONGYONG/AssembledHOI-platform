@@ -1,7 +1,6 @@
 const models = {
   AssembledHOI: {
     source: "AssembledHOI 本地对照实验 · 随机种子 0 · 第 2,400 步",
-    table: "表 3",
     rows: [
       ["CLIP Score ↑", "0.3835", "0.3888"],
       ["GPT-4V 选择率 ↑", "46.5%", "53.5%"],
@@ -9,8 +8,8 @@ const models = {
     ],
   },
   GaussianDreamer: {
-    source: "GaussianDreamer 本地实验 · 标准 SDS 第 1,200 步 · VPA-SDS 第 2,400 步",
-    table: "表 4",
+    source: "GaussianDreamer 本地实验 · 标准 SDS 优化 1,200 步 · VPA-SDS 优化 1,200 步",
+    metricSource: "GaussianDreamer 的整体实验指标取自中期报告表 4。",
     rows: [
       ["single_obj_quality ↑", "50.3870", "50.4255"],
       ["single_obj_gpt ↑", "55.750", "58.875"],
@@ -20,6 +19,16 @@ const models = {
   },
 };
 const methods = [["sds", "标准 SDS"], ["vpa", "VPA-SDS"]];
+
+function renderMetricValues(cells, values, lowerIsBetter = false) {
+  const numbers = values.map(Number.parseFloat);
+  const best = lowerIsBetter ? Math.min(...numbers) : Math.max(...numbers);
+  const tied = numbers[0] === numbers[1];
+  cells.forEach((cell, index) => {
+    cell.textContent = values[index];
+    cell.classList.toggle("metric-best", !tied && numbers[index] === best);
+  });
+}
 
 export async function mount(container) {
   const [assembledhoiRuns, gaussiandreamerRuns] = await Promise.all(
@@ -105,9 +114,7 @@ export async function mount(container) {
     const sceneMetrics = container.querySelector("#scene-metrics");
     const scores = scene.metrics?.clip_score;
     sceneMetrics.hidden = !scores;
-    if (scores) sceneMetrics.querySelectorAll("td").forEach((cell, index) => {
-      cell.textContent = scores[index].toFixed(4);
-    });
+    if (scores) renderMetricValues(sceneMetrics.querySelectorAll("td"), scores.map(score => score.toFixed(4)));
     grid.replaceChildren();
     const shown = methods.filter(([id]) => !method.value || id === method.value);
     grid.classList.toggle("single-result", shown.length === 1);
@@ -147,7 +154,8 @@ export async function mount(container) {
       grid.append(figure);
     }
     const source = container.querySelector("#metric-source");
-    source.textContent = `${model.value} 的整体实验指标取自中期报告${config.table}。`;
+    source.textContent = config.metricSource ?? "";
+    source.hidden = !config.metricSource;
     const tbody = container.querySelector("#compare-metrics");
     tbody.replaceChildren();
     for (const [name, baseline, adaptive] of config.rows) {
@@ -156,8 +164,7 @@ export async function mount(container) {
       header.scope = "row";
       header.textContent = name;
       row.append(header);
-      row.insertCell().textContent = baseline;
-      row.insertCell().textContent = adaptive;
+      renderMetricValues([row.insertCell(), row.insertCell()], [baseline, adaptive], name.endsWith("↓"));
     }
   }
 

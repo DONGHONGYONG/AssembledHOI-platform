@@ -26,7 +26,7 @@ python server.py --port 8765 --gpu 0
 
 AssembledHOI 的离线对照由 `gaussiandreamer/outputs/adoble_va_tsds_true_and_false` 中的对应任务提供。对照清单记录每个场景的原始任务目录和条件文本。逐场景 CLIP 分数使用对应任务的 120 张原始渲染图重新计算，整体指标取自中期报告表 3 和表 4。
 
-GaussianDreamer 的标准 SDS 视频取自 `gaussiandreamer_ori/outputs/gs_output/<任务>/save/it1200-test.mp4`，VPA-SDS 视频取自 `gaussiandreamer/outputs/gaussiandreamer_add_va_tsds/<任务>/save/o_it2400-test.mp4`。`comparative_validation/gaussiandreamer-runs.json` 记录每组原始任务和两种方法的提示词。部分 VPA-SDS 提示词带有 `8k, ultra-detailed` 后缀。
+GaussianDreamer 的标准 SDS 视频取自 `gaussiandreamer_ori/outputs/gs_output/<任务>/save/it1200-test.mp4`，VPA-SDS 视频取自 `gaussiandreamer/outputs/gaussiandreamer_add_va_tsds/<任务>/save/o_it2400-test.mp4`。两种方法均执行 1,200 步优化。VPA-SDS 从全局步数 1,200 开始计数，完成后保存的文件名含 `it2400`。`comparative_validation/gaussiandreamer-runs.json` 记录每组原始任务和两种方法的提示词。部分 VPA-SDS 提示词带有 `8k, ultra-detailed` 后缀。
 
 点云预览在完整 PLY 的外表面体素上均匀取样，保留三个坐标轴方向的最外点，每个样例最多 16,000 点。采样 PLY 保留原始坐标，并从完整资产的颜色系数还原 RGB。更换 `gsply` 中的完整 PLY 后，可在安装了 NumPy 和 SciPy 的环境中运行 `python sample_display_video/build_previews.py` 重新生成采样 PLY 及旧版页面使用的 `previews`。缺少本地完整 PLY 时，旧下载接口可通过服务器的 `--archive` 参数读取原档案。
 
