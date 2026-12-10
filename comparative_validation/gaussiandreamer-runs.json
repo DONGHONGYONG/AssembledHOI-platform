@@ -5,7 +5,13 @@
     "runs": [
       "A_golden_retriever_with_a_blue_bowtie@20260922-011208",
       "a_golden_retriever_with_a_blue_bowtie@20260922-011605"
-    ]
+    ],
+    "metrics": {
+      "single_obj_quality": [
+        30.3828,
+        38.0046
+      ]
+    }
   },
   "spiderman_standing": {
     "prompt": "The Spiderman is standing",
@@ -13,7 +19,13 @@
     "runs": [
       "The_Spiderman_is_standing@20260923-213403",
       "spiderman_standing@20260923-213220"
-    ]
+    ],
+    "metrics": {
+      "clip_score": [
+        0.3163,
+        0.3174
+      ]
+    }
   },
   "a_bright_red_fire_hydrant": {
     "prompt": "A bright red fire hydrant",
@@ -21,7 +33,13 @@
     "runs": [
       "A_bright_red_fire_hydrant@20260923-030428",
       "a_bright_red_fire_hydrant@20260923-030420"
-    ]
+    ],
+    "metrics": {
+      "single_obj_quality": [
+        57.0287,
+        55.3342
+      ]
+    }
   },
   "a_cactus_with_pink_flowers": {
     "prompt": "A cactus with pink flowers",
@@ -29,7 +47,13 @@
     "runs": [
       "A_cactus_with_pink_flowers@20260921-212613",
       "a_cactus_with_pink_flowers@20260921-233829"
-    ]
+    ],
+    "metrics": {
+      "single_obj_quality": [
+        53.1999,
+        61.0146
+      ]
+    }
   },
   "a_castle-shaped_sandcastle": {
     "prompt": "A castle-shaped sandcastle",
@@ -37,7 +61,13 @@
     "runs": [
       "A_castle-shaped_sandcastle@20260923-190553",
       "a_castle-shaped_sandcastle@20260923-190544"
-    ]
+    ],
+    "metrics": {
+      "single_obj_quality": [
+        53.7155,
+        45.8559
+      ]
+    }
   },
   "a_fox": {
     "prompt": "a fox",
@@ -45,7 +75,13 @@
     "runs": [
       "a_fox@20260914-044628",
       "a_fox@20260921-020941"
-    ]
+    ],
+    "metrics": {
+      "single_obj_quality": [
+        53.9947,
+        54.967
+      ]
+    }
   },
   "a_gleaming_silver_saxophone": {
     "prompt": "A gleaming silver saxophone",
@@ -53,7 +89,13 @@
     "runs": [
       "A_gleaming_silver_saxophone@20260923-032319",
       "a_gleaming_silver_saxophone@20260923-032323"
-    ]
+    ],
+    "metrics": {
+      "single_obj_quality": [
+        47.0728,
+        54.0286
+      ]
+    }
   },
   "a_leather-bound_book_with_gold_details": {
     "prompt": "A leather-bound book with gold details",
@@ -61,7 +103,13 @@
     "runs": [
       "A_leather-bound_book_with_gold_details@20260923-034354",
       "a_leather-bound_book_with_gold_details@20260923-034347"
-    ]
+    ],
+    "metrics": {
+      "single_obj_quality": [
+        32.4198,
+        38.7505
+      ]
+    }
   },
   "a_neon_green_skateboard_with_black_wheels": {
     "prompt": "A neon green skateboard with black wheels",
@@ -69,7 +117,13 @@
     "runs": [
       "A_neon_green_skateboard_with_black_wheels@20260923-194448",
       "a_neon_green_skateboard_with_black_wheels@20260923-194441"
-    ]
+    ],
+    "metrics": {
+      "single_obj_quality": [
+        61.3674,
+        58.9613
+      ]
+    }
   },
   "a_pair_of_polka-dotted_sneakers": {
     "prompt": "A pair of polka-dotted sneakers",
@@ -77,7 +131,13 @@
     "runs": [
       "A_pair_of_polka-dotted_sneakers@20260923-005817",
       "a_pair_of_polka-dotted_sneakers@20260923-005754"
-    ]
+    ],
+    "metrics": {
+      "single_obj_quality": [
+        44.4196,
+        47.2378
+      ]
+    }
   },
   "a_pirate_flag_with_skull_and_crossbones": {
     "prompt": "A pirate flag with skull and crossbones",
@@ -85,7 +145,13 @@
     "runs": [
       "A_pirate_flag_with_skull_and_crossbones@20260924-203626",
       "a_pirate_flag_with_skull_and_crossbones@20260924-204344"
-    ]
+    ],
+    "metrics": {
+      "single_obj_quality": [
+        63.3394,
+        47.217
+      ]
+    }
   },
   "a_rainbow_colored_umbrella": {
     "prompt": "A rainbow-colored umbrella",
@@ -93,7 +159,13 @@
     "runs": [
       "A_rainbow-colored_umbrella@20260922-001128",
       "a_rainbow_colored_umbrella@20260922-001014"
-    ]
+    ],
+    "metrics": {
+      "single_obj_quality": [
+        62.826,
+        57.6982
+      ]
+    }
   },
   "a_steaming_mug_of_hot_chocolate_with_whipped_cream": {
     "prompt": "A steaming mug of hot chocolate with whipped cream",
@@ -101,7 +173,13 @@
     "runs": [
       "A_steaming_mug_of_hot_chocolate_with_whipped_cream@20260923-014500",
       "a_steaming_mug_of_hot_chocolate_with_whipped_cream@20260923-014452"
-    ]
+    ],
+    "metrics": {
+      "single_obj_quality": [
+        22.3602,
+        25.3834
+      ]
+    }
   },
   "a_vibrant_sunflower_with_green_leaves": {
     "prompt": "A vibrant sunflower with green leaves",
@@ -109,7 +187,13 @@
     "runs": [
       "A_vibrant_sunflower_with_green_leaves@20260923-065951",
       "a_vibrant_sunflower_with_green_leaves@20260923-065942"
-    ]
+    ],
+    "metrics": {
+      "single_obj_quality": [
+        57.4009,
+        55.6769
+      ]
+    }
   },
   "an_amigurumi_motorcycle": {
     "prompt": "an amigurumi motorcycle",
@@ -117,7 +201,13 @@
     "runs": [
       "an_amigurumi_motorcycle@20260921-042236",
       "an_amigurumi_motorcycle@20260921-040043"
-    ]
+    ],
+    "metrics": {
+      "single_obj_quality": [
+        61.4619,
+        47.5245
+      ]
+    }
   },
   "an_antique_wooden_rocking_horse": {
     "prompt": "An antique wooden rocking horse",
@@ -125,7 +215,13 @@
     "runs": [
       "An_antique_wooden_rocking_horse@20260922-003520",
       "an_antique_wooden_rocking_horse@20260922-003549"
-    ]
+    ],
+    "metrics": {
+      "single_obj_quality": [
+        68.6703,
+        68.6491
+      ]
+    }
   },
   "an_ivory_candlestick_holder": {
     "prompt": "An ivory candlestick holder",
@@ -133,7 +229,13 @@
     "runs": [
       "An_ivory_candlestick_holder@20260922-013259",
       "an_ivory_candlestick_holder@20260922-013506"
-    ]
+    ],
+    "metrics": {
+      "single_obj_quality": [
+        47.6077,
+        47.6034
+      ]
+    }
   },
   "batman_standing": {
     "prompt": "The Batman is standing",
@@ -141,7 +243,13 @@
     "runs": [
       "The_Batman_is_standing@20260923-215330",
       "batman_standing@20260923-215319"
-    ]
+    ],
+    "metrics": {
+      "clip_score": [
+        0.3116,
+        0.312
+      ]
+    }
   },
   "hulk": {
     "prompt": "the Hulk",
@@ -149,7 +257,13 @@
     "runs": [
       "the_Hulk@20260923-231402",
       "hulk@20260923-231234"
-    ]
+    ],
+    "metrics": {
+      "clip_score": [
+        0.3225,
+        0.3345
+      ]
+    }
   },
   "spiderman_walking": {
     "prompt": "The Spiderman is walking",
@@ -157,6 +271,12 @@
     "runs": [
       "The_Spiderman_is_walking@20260923-221414",
       "spiderman_walking@20260923-221402"
-    ]
+    ],
+    "metrics": {
+      "clip_score": [
+        0.315,
+        0.328
+      ]
+    }
   }
 }

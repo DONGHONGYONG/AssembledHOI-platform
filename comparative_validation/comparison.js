@@ -19,6 +19,10 @@ const models = {
   },
 };
 const methods = [["sds", "标准 SDS"], ["vpa", "VPA-SDS"]];
+const sceneMetricLabels = {
+  clip_score: "CLIP Score ↑",
+  single_obj_quality: "single_obj_quality ↑",
+};
 
 function renderMetricValues(cells, values, lowerIsBetter = false) {
   const numbers = values.map(Number.parseFloat);
@@ -28,6 +32,18 @@ function renderMetricValues(cells, values, lowerIsBetter = false) {
     cell.textContent = values[index];
     cell.classList.toggle("metric-best", !tied && numbers[index] === best);
   });
+}
+
+function renderMetricRows(tbody, rows) {
+  tbody.replaceChildren();
+  for (const [name, baseline, adaptive] of rows) {
+    const row = tbody.insertRow();
+    const header = document.createElement("th");
+    header.scope = "row";
+    header.textContent = name;
+    row.append(header);
+    renderMetricValues([row.insertCell(), row.insertCell()], [baseline, adaptive], name.endsWith("↓"));
+  }
 }
 
 export async function mount(container) {
@@ -61,9 +77,9 @@ export async function mount(container) {
       <div class="comparison-grid" id="comparison-grid"></div>
       <p id="comparison-status" class="note" role="status"></p>
       <div class="table-wrap" id="scene-metrics" hidden><table>
-        <caption>当前场景 · 120 个渲染视角的平均 CLIP Score</caption>
+        <caption>当前场景指标</caption>
         <thead><tr><th scope="col">指标</th><th scope="col">标准 SDS</th><th scope="col">VPA-SDS</th></tr></thead>
-        <tbody><tr><th scope="row">CLIP Score ↑</th><td></td><td></td></tr></tbody>
+        <tbody></tbody>
       </table></div>
     </section>
     <section class="panel" aria-labelledby="quantitative-title">
@@ -112,9 +128,13 @@ export async function mount(container) {
     container.querySelector("#comparison-text").textContent = scene.prompt;
     status.textContent = "";
     const sceneMetrics = container.querySelector("#scene-metrics");
-    const scores = scene.metrics?.clip_score;
-    sceneMetrics.hidden = !scores;
-    if (scores) renderMetricValues(sceneMetrics.querySelectorAll("td"), scores.map(score => score.toFixed(4)));
+    const sceneRows = [];
+    for (const [key, label] of Object.entries(sceneMetricLabels)) {
+      const scores = scene.metrics?.[key];
+      if (scores) sceneRows.push([label, ...scores.map(score => score.toFixed(4))]);
+    }
+    sceneMetrics.hidden = !sceneRows.length;
+    renderMetricRows(sceneMetrics.querySelector("tbody"), sceneRows);
     grid.replaceChildren();
     const shown = methods.filter(([id]) => !method.value || id === method.value);
     grid.classList.toggle("single-result", shown.length === 1);
@@ -156,16 +176,7 @@ export async function mount(container) {
     const source = container.querySelector("#metric-source");
     source.textContent = config.metricSource ?? "";
     source.hidden = !config.metricSource;
-    const tbody = container.querySelector("#compare-metrics");
-    tbody.replaceChildren();
-    for (const [name, baseline, adaptive] of config.rows) {
-      const row = tbody.insertRow();
-      const header = document.createElement("th");
-      header.scope = "row";
-      header.textContent = name;
-      row.append(header);
-      renderMetricValues([row.insertCell(), row.insertCell()], [baseline, adaptive], name.endsWith("↓"));
-    }
+    renderMetricRows(container.querySelector("#compare-metrics"), config.rows);
   }
 
   sync.addEventListener("click", async () => {
