@@ -18,7 +18,7 @@ REPORT = "基于2D先验的零样本人物交互生成算法.pdf"
 SAMPLE_ASSETS = json.loads((ROOT / "sample_display_video/assets.json").read_text())
 SAMPLE_PLY_DIR = ROOT / "sample_display_video/video_and_gsply/gsply"
 PUBLIC_MODULES = {
-    "shared": {".js", ".css", ".json", ".woff2", ".txt"},
+    "shared": {".js", ".css", ".json", ".woff2", ".txt", ".pdf"},
     "sample_display_video": {".js", ".mp4", ".webp", ".bin"},
     "comparative_validation": {".js", ".mp4", ".webp", ".json"},
     "online_generation": {".js", ".json"},

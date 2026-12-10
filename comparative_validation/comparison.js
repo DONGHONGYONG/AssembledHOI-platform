@@ -147,14 +147,14 @@ export async function mount(container) {
       grid.append(figure);
     }
     const source = container.querySelector("#metric-source");
-    source.replaceChildren(`以下为 ${model.value} 的整体实验指标。来源 `);
-    const report = document.createElement("a");
-    report.className = "text-button";
-    report.href = "./基于2D先验的零样本人物交互生成算法.pdf#page=14";
-    report.target = "_blank";
-    report.rel = "noopener";
-    report.textContent = `中期报告${config.table} ↗`;
-    source.append(report);
+    source.replaceChildren(`${model.value} 的整体实验指标取自中期报告${config.table}。 `);
+    const paper = document.createElement("a");
+    paper.className = "text-button";
+    paper.href = "./shared/pdfs/AssembledHOI_ECCV26_Workshop.pdf";
+    paper.target = "_blank";
+    paper.rel = "noopener";
+    paper.textContent = "查看论文 ↗";
+    source.append(paper);
     const tbody = container.querySelector("#compare-metrics");
     tbody.replaceChildren();
     for (const [name, baseline, adaptive] of config.rows) {
