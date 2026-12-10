@@ -57,7 +57,8 @@ nav a[aria-current]::after { content: ""; position: absolute; inset: auto 0 0; h
 .eyebrow { color: var(--green); font-size: 13px; font-weight: 650; letter-spacing: .15em; display: flex; align-items: center; gap: 10px; }
 .eyebrow span { width: 22px; height: 1px; background: #7a9273; }
 .hero h1 { font-size: clamp(39px, 4.3vw, 65px); line-height: 1.22; letter-spacing: -.06em; font-weight: 650; margin-block: 18px 22px; }
-.hero-description { color: var(--muted); max-width: 470px; line-height: 1.9; font-size: 15px; }
+.hero-description { margin: 0; padding-inline-start: 20px; color: var(--muted); max-width: 470px; line-height: 1.9; font-size: 15px; list-style-type: disc; }
+.hero-description li::marker { color: #000; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 13px; padding: 10px 16px; min-height: 43px; border: 1px solid transparent; border-radius: 6px; font-size: 14px; font-weight: 650; white-space: nowrap; transition: background-color .16s, border-color .16s; }
 .primary { background: var(--green-dark); color: #fff; }
@@ -128,7 +129,6 @@ dialog::backdrop { background: #0d1713bf; }
 @media (max-width: 1050px) {
   .wrap { width: calc(100% - 64px); }
   .hero { gap: 32px; padding-block: 48px; }
-  .desktop-break { display: none; }
 }
 @media (max-width: 760px) {
   .wrap { width: calc(100% - 34px); }
