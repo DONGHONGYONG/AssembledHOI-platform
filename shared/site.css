@@ -85,9 +85,8 @@ nav a[aria-current]::after { content: ""; position: absolute; inset: auto 0 0; h
 .module-section { border-top: 1px solid var(--line); background: var(--white); padding-block: 32px 50px; }
 .section-bar { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
 .section-bar h2 { font-size: 30px; font-weight: 650; letter-spacing: -.045em; }
-.paper-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 16px; }
 .section-bar a { font-size: 13px; color: var(--muted); }
-.section-bar a:hover, .site-footer a:hover, .breadcrumb:hover { color: var(--green-dark); text-decoration: underline; }
+.section-bar a:hover, .breadcrumb:hover { color: var(--green-dark); text-decoration: underline; }
 .module-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
 .module-card { padding: 20px 22px 21px; background: #f8f9f3; border: 1px solid var(--line); border-radius: 9px; transition: background-color .16s, border-color .16s; }
 .module-card:hover { background: #f0f4eb; border-color: #a6b8a4; }
@@ -101,8 +100,7 @@ nav a[aria-current]::after { content: ""; position: absolute; inset: auto 0 0; h
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); background: var(--white); }
 .site-footer .wrap { display: flex; min-height: 84px; align-items: center; gap: 19px; flex-wrap: wrap; padding-block: 14px; }
 .site-footer strong { font-size: 17px; color: var(--ink); }
-.site-footer .wrap span, .site-footer a { font-size: 13px; }
-.site-footer a { margin-inline-start: auto; }
+.site-footer .wrap span { font-size: 13px; }
 .workspace { padding-block: 40px 64px; }
 .page-intro { padding-bottom: 25px; margin-bottom: 26px; border-bottom: 1px solid var(--line); }
 .breadcrumb { display: inline-block; color: var(--green); font-size: 13px; }
@@ -148,7 +146,6 @@ dialog::backdrop { background: #0d1713bf; }
   .module-card p { max-width: none; }
   .module-card h3 { margin-top: 5px; }
   .site-footer .wrap { gap: 5px 14px; }
-  .site-footer a { margin-inline-start: 0; }
   .workspace { padding-block: 24px 40px; }
   .panel { padding: 14px; }
 }

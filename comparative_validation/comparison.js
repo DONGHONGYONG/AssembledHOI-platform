@@ -147,14 +147,7 @@ export async function mount(container) {
       grid.append(figure);
     }
     const source = container.querySelector("#metric-source");
-    source.replaceChildren(`${model.value} 的整体实验指标取自中期报告${config.table}。 `);
-    const paper = document.createElement("a");
-    paper.className = "text-button";
-    paper.href = "./shared/pdfs/AssembledHOI_ECCV26_Workshop.pdf";
-    paper.target = "_blank";
-    paper.rel = "noopener";
-    paper.textContent = "查看论文 ↗";
-    source.append(paper);
+    source.textContent = `${model.value} 的整体实验指标取自中期报告${config.table}。`;
     const tbody = container.querySelector("#compare-metrics");
     tbody.replaceChildren();
     for (const [name, baseline, adaptive] of config.rows) {
