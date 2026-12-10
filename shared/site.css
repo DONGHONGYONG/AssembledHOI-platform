@@ -98,8 +98,8 @@ nav a[aria-current]::after { content: ""; position: absolute; inset: auto 0 0; h
 .module-card p { color: var(--muted); font-size: 13px; line-height: 1.75; max-width: 35ch; }
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); background: var(--white); }
 .site-footer .wrap { display: flex; min-height: 84px; align-items: center; gap: 19px; flex-wrap: wrap; padding-block: 14px; }
-.site-footer strong { font-size: 17px; color: var(--ink); }
-.site-footer .wrap span { font-size: 13px; }
+.site-footer strong { font-size: inherit; color: var(--ink); }
+.site-footer .wrap span { font-size: 17px; }
 .workspace { padding-block: 40px 64px; }
 .page-intro { padding-bottom: 25px; margin-bottom: 26px; border-bottom: 1px solid var(--line); }
 .breadcrumb { display: inline-block; color: var(--green); font-size: 13px; }
