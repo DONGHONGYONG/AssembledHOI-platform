@@ -150,15 +150,27 @@ export async function mount(container) {
       media.controls = true;
       media.muted = true;
       media.playsInline = true;
-      media.loop = true;
       media.preload = "metadata";
       media.src = `./comparative_validation/media/${model.value}/${prompt.value}-${id}.mp4`;
       media.setAttribute("aria-label", `${title}环绕视频`);
-      media.addEventListener("pause", () => { if (synced.includes(media)) stopSync(); });
+      media.addEventListener("pause", () => {
+        if (media.paused && !media.ended && synced.includes(media)) stopSync();
+      });
+      media.addEventListener("ended", () => {
+        if (!media.ended) return;
+        const index = synced.indexOf(media);
+        if (index !== -1) {
+          synced.splice(index, 1);
+          if (!synced.length) stopSync();
+        }
+        media.currentTime = 0;
+      });
       media.addEventListener("seeked", () => {
-        if (!synced.includes(media)) return;
+        if (media.ended || !synced.includes(media)) return;
         for (const other of synced) {
-          if (other !== media && Math.abs(other.currentTime - media.currentTime) > .15) other.currentTime = media.currentTime;
+          if (other !== media && !other.ended && Math.abs(other.currentTime - media.currentTime) > .15) {
+            other.currentTime = media.currentTime;
+          }
         }
       });
       media.addEventListener("error", () => {
