@@ -9,11 +9,7 @@ const models = {
     ],
   },
   GaussianDreamer: {
-    source: "中期报告图 8 · 定性对照截图",
-    scenes: {
-      "golden-retriever": "A golden retriever with a blue bowtie",
-      spiderman: "Spiderman standing",
-    },
+    source: "GaussianDreamer 本地实验 · 标准 SDS 第 1,200 步 · VPA-SDS 第 2,400 步",
     table: "表 4",
     rows: [
       ["single_obj_quality ↑", "50.3870", "50.4255"],
@@ -26,9 +22,14 @@ const models = {
 const methods = [["sds", "标准 SDS"], ["vpa", "VPA-SDS"]];
 
 export async function mount(container) {
-  const response = await fetch("./comparative_validation/assembledhoi-runs.json");
-  if (!response.ok) throw new Error("runs");
-  const runs = await response.json();
+  const [assembledhoiRuns, gaussiandreamerRuns] = await Promise.all(
+    ["assembledhoi", "gaussiandreamer"].map(async model => {
+      const response = await fetch(`./comparative_validation/${model}-runs.json`);
+      if (!response.ok) throw new Error("runs");
+      return response.json();
+    })
+  );
+  const runsByModel = { AssembledHOI: assembledhoiRuns, GaussianDreamer: gaussiandreamerRuns };
   container.className = "comparison";
   container.innerHTML = `
     <div class="control-row panel">
@@ -84,23 +85,25 @@ export async function mount(container) {
   }
 
   function updatePrompts() {
-    const sceneList = isHOI()
-      ? Object.keys(runs).map(key => [key, guitarLabels[key] ?? key.replaceAll("_", " ").replace(/(\D)(\d+)$/, "$1 $2")])
-      : Object.entries(models.GaussianDreamer.scenes);
-    prompt.replaceChildren(...sceneList.map(([id, label]) => new Option(label, id)));
+    const runs = runsByModel[model.value];
+    prompt.replaceChildren(...Object.entries(runs).map(([id, scene]) => {
+      const label = isHOI()
+        ? guitarLabels[id] ?? id.replaceAll("_", " ").replace(/(\D)(\d+)$/, "$1 $2")
+        : scene.prompt;
+      return new Option(label, id);
+    }));
     if (isHOI() && runs.playing_a_guitar) prompt.value = "playing_a_guitar";
   }
 
   function render() {
     stopSync();
     const config = models[model.value];
+    const scene = runsByModel[model.value][prompt.value];
     container.querySelector("#comparison-source").textContent = config.source;
-    container.querySelector("#comparison-text").textContent = isHOI()
-      ? runs[prompt.value].prompt
-      : config.scenes[prompt.value];
+    container.querySelector("#comparison-text").textContent = scene.prompt;
     status.textContent = "";
     const sceneMetrics = container.querySelector("#scene-metrics");
-    const scores = isHOI() ? runs[prompt.value].metrics?.clip_score : null;
+    const scores = scene.metrics?.clip_score;
     sceneMetrics.hidden = !scores;
     if (scores) sceneMetrics.querySelectorAll("td").forEach((cell, index) => {
       cell.textContent = scores[index].toFixed(4);
@@ -108,7 +111,7 @@ export async function mount(container) {
     grid.replaceChildren();
     const shown = methods.filter(([id]) => !method.value || id === method.value);
     grid.classList.toggle("single-result", shown.length === 1);
-    sync.hidden = !isHOI() || shown.length < 2;
+    sync.hidden = shown.length < 2;
     for (const [id, title] of shown) {
       const figure = document.createElement("figure");
       figure.className = "comparison-result";
@@ -116,28 +119,21 @@ export async function mount(container) {
       caption.textContent = title;
       const box = document.createElement("div");
       box.className = "media-box result-box";
-      const base = `./comparative_validation/media/${prompt.value}-${id}`;
-      const media = document.createElement(isHOI() ? "video" : "img");
-      if (isHOI()) {
-        media.controls = true;
-        media.muted = true;
-        media.playsInline = true;
-        media.loop = true;
-        media.preload = "none";
-        media.poster = `${base}.webp`;
-        media.src = `${base}.mp4`;
-        media.setAttribute("aria-label", `${title}环绕视频`);
-        media.addEventListener("pause", () => { if (synced.includes(media)) stopSync(); });
-        media.addEventListener("seeked", () => {
-          if (!synced.includes(media)) return;
-          for (const other of synced) {
-            if (other !== media && Math.abs(other.currentTime - media.currentTime) > .15) other.currentTime = media.currentTime;
-          }
-        });
-      } else {
-        media.src = `${base}.webp`;
-        media.alt = `${title}定性对照结果`;
-      }
+      const media = document.createElement("video");
+      media.controls = true;
+      media.muted = true;
+      media.playsInline = true;
+      media.loop = true;
+      media.preload = "metadata";
+      media.src = `./comparative_validation/media/${model.value}/${prompt.value}-${id}.mp4`;
+      media.setAttribute("aria-label", `${title}环绕视频`);
+      media.addEventListener("pause", () => { if (synced.includes(media)) stopSync(); });
+      media.addEventListener("seeked", () => {
+        if (!synced.includes(media)) return;
+        for (const other of synced) {
+          if (other !== media && Math.abs(other.currentTime - media.currentTime) > .15) other.currentTime = media.currentTime;
+        }
+      });
       media.addEventListener("error", () => {
         const message = document.createElement("p");
         message.className = "media-error";

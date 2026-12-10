@@ -1,0 +1,162 @@
+{
+  "a_golden_retriever_with_a_blue_bowtie": {
+    "prompt": "A golden retriever with a blue bowtie",
+    "vpa_prompt": "A golden retriever with a blue bowtie, 8k, ultra-detailed",
+    "runs": [
+      "A_golden_retriever_with_a_blue_bowtie@20260922-011208",
+      "a_golden_retriever_with_a_blue_bowtie@20260922-011605"
+    ]
+  },
+  "spiderman_standing": {
+    "prompt": "The Spiderman is standing",
+    "vpa_prompt": "The Spiderman is standing, 8k, ultra-detailed",
+    "runs": [
+      "The_Spiderman_is_standing@20260923-213403",
+      "spiderman_standing@20260923-213220"
+    ]
+  },
+  "a_bright_red_fire_hydrant": {
+    "prompt": "A bright red fire hydrant",
+    "vpa_prompt": "A bright red fire hydrant, 8k, ultra-detailed",
+    "runs": [
+      "A_bright_red_fire_hydrant@20260923-030428",
+      "a_bright_red_fire_hydrant@20260923-030420"
+    ]
+  },
+  "a_cactus_with_pink_flowers": {
+    "prompt": "A cactus with pink flowers",
+    "vpa_prompt": "A cactus with pink flowers, 8k, ultra-detailed",
+    "runs": [
+      "A_cactus_with_pink_flowers@20260921-212613",
+      "a_cactus_with_pink_flowers@20260921-233829"
+    ]
+  },
+  "a_castle-shaped_sandcastle": {
+    "prompt": "A castle-shaped sandcastle",
+    "vpa_prompt": "A castle-shaped sandcastle, 8k, ultra-detailed",
+    "runs": [
+      "A_castle-shaped_sandcastle@20260923-190553",
+      "a_castle-shaped_sandcastle@20260923-190544"
+    ]
+  },
+  "a_fox": {
+    "prompt": "a fox",
+    "vpa_prompt": "a fox",
+    "runs": [
+      "a_fox@20260914-044628",
+      "a_fox@20260921-020941"
+    ]
+  },
+  "a_gleaming_silver_saxophone": {
+    "prompt": "A gleaming silver saxophone",
+    "vpa_prompt": "A gleaming silver saxophone, 8k, ultra-detailed",
+    "runs": [
+      "A_gleaming_silver_saxophone@20260923-032319",
+      "a_gleaming_silver_saxophone@20260923-032323"
+    ]
+  },
+  "a_leather-bound_book_with_gold_details": {
+    "prompt": "A leather-bound book with gold details",
+    "vpa_prompt": "A leather-bound book with gold details, 8k, ultra-detailed",
+    "runs": [
+      "A_leather-bound_book_with_gold_details@20260923-034354",
+      "a_leather-bound_book_with_gold_details@20260923-034347"
+    ]
+  },
+  "a_neon_green_skateboard_with_black_wheels": {
+    "prompt": "A neon green skateboard with black wheels",
+    "vpa_prompt": "A neon green skateboard with black wheels, 8k, ultra-detailed",
+    "runs": [
+      "A_neon_green_skateboard_with_black_wheels@20260923-194448",
+      "a_neon_green_skateboard_with_black_wheels@20260923-194441"
+    ]
+  },
+  "a_pair_of_polka-dotted_sneakers": {
+    "prompt": "A pair of polka-dotted sneakers",
+    "vpa_prompt": "A pair of polka-dotted sneakers, 8k, ultra-detailed",
+    "runs": [
+      "A_pair_of_polka-dotted_sneakers@20260923-005817",
+      "a_pair_of_polka-dotted_sneakers@20260923-005754"
+    ]
+  },
+  "a_pirate_flag_with_skull_and_crossbones": {
+    "prompt": "A pirate flag with skull and crossbones",
+    "vpa_prompt": "A pirate flag with skull and crossbones, 8k, ultra-detailed",
+    "runs": [
+      "A_pirate_flag_with_skull_and_crossbones@20260924-203626",
+      "a_pirate_flag_with_skull_and_crossbones@20260924-204344"
+    ]
+  },
+  "a_rainbow_colored_umbrella": {
+    "prompt": "A rainbow-colored umbrella",
+    "vpa_prompt": "A rainbow-colored umbrella, 8k, ultra-detailed",
+    "runs": [
+      "A_rainbow-colored_umbrella@20260922-001128",
+      "a_rainbow_colored_umbrella@20260922-001014"
+    ]
+  },
+  "a_steaming_mug_of_hot_chocolate_with_whipped_cream": {
+    "prompt": "A steaming mug of hot chocolate with whipped cream",
+    "vpa_prompt": "A steaming mug of hot chocolate with whipped cream, 8k, ultra-detailed",
+    "runs": [
+      "A_steaming_mug_of_hot_chocolate_with_whipped_cream@20260923-014500",
+      "a_steaming_mug_of_hot_chocolate_with_whipped_cream@20260923-014452"
+    ]
+  },
+  "a_vibrant_sunflower_with_green_leaves": {
+    "prompt": "A vibrant sunflower with green leaves",
+    "vpa_prompt": "A vibrant sunflower with green leaves, 8k, ultra-detailed",
+    "runs": [
+      "A_vibrant_sunflower_with_green_leaves@20260923-065951",
+      "a_vibrant_sunflower_with_green_leaves@20260923-065942"
+    ]
+  },
+  "an_amigurumi_motorcycle": {
+    "prompt": "an amigurumi motorcycle",
+    "vpa_prompt": "an amigurumi motorcycle",
+    "runs": [
+      "an_amigurumi_motorcycle@20260921-042236",
+      "an_amigurumi_motorcycle@20260921-040043"
+    ]
+  },
+  "an_antique_wooden_rocking_horse": {
+    "prompt": "An antique wooden rocking horse",
+    "vpa_prompt": "An antique wooden rocking horse, 8k, ultra-detailed",
+    "runs": [
+      "An_antique_wooden_rocking_horse@20260922-003520",
+      "an_antique_wooden_rocking_horse@20260922-003549"
+    ]
+  },
+  "an_ivory_candlestick_holder": {
+    "prompt": "An ivory candlestick holder",
+    "vpa_prompt": "An ivory candlestick holder, 8k, ultra-detailed",
+    "runs": [
+      "An_ivory_candlestick_holder@20260922-013259",
+      "an_ivory_candlestick_holder@20260922-013506"
+    ]
+  },
+  "batman_standing": {
+    "prompt": "The Batman is standing",
+    "vpa_prompt": "The Batman is standing, 8k, ultra-detailed",
+    "runs": [
+      "The_Batman_is_standing@20260923-215330",
+      "batman_standing@20260923-215319"
+    ]
+  },
+  "hulk": {
+    "prompt": "the Hulk",
+    "vpa_prompt": "the Hulk, 8k, ultra-detailed",
+    "runs": [
+      "the_Hulk@20260923-231402",
+      "hulk@20260923-231234"
+    ]
+  },
+  "spiderman_walking": {
+    "prompt": "The Spiderman is walking",
+    "vpa_prompt": "The Spiderman is walking, 8k, ultra-detailed",
+    "runs": [
+      "The_Spiderman_is_walking@20260923-221414",
+      "spiderman_walking@20260923-221402"
+    ]
+  }
+}

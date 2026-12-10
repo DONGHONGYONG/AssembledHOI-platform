@@ -20,11 +20,13 @@ python server.py --port 8765 --gpu 0
 | --- | --- |
 | `online_generation` | 22 个预设短语的初始化配置、GPU 任务、迭代回传和 CLIP 评估。生成结果及日志保存在 `.runs/<任务 ID>`。 |
 | `sample_display_video` | `video_and_gsply` 存放原始视频。`video_and_gsply/gsply` 存放与视频同名的完整 PLY 副本，以及文件名带 `_preview.ply` 的采样点云。采样点云由同目录的完整 PLY 生成，用于浏览器拖拽预览。 |
-| `comparative_validation` | AssembledHOI 的 10 组 SDS／VPA-SDS 同条件视频，GaussianDreamer 的 2 组报告图 8 截图，以及报告表 3、表 4 的整体实验指标。 |
+| `comparative_validation` | `media/AssembledHOI` 中的 10 组对照视频，`media/GaussianDreamer` 中的 20 组对照视频，以及报告表 3、表 4 的整体实验指标。 |
 
 在线生成与样例展示共用 `shared/scenes.json` 中的短语和顺序。在线任务使用 AssembledHOI 的标准 SDS。吉他变体使用各自的交互提示，咖啡和盾牌变体使用各自的 OBJ 人体先验。当前研究代码的 NPZ 分支用于单物体实验，平台启动器在独立任务进程中使用现有 NPZ 中的人体与物体联合先验。
 
 AssembledHOI 的离线对照由 `gaussiandreamer/outputs/adoble_va_tsds_true_and_false` 中的对应任务提供。对照清单记录每个场景的原始任务目录和条件文本。逐场景 CLIP 分数使用对应任务的 120 张原始渲染图重新计算，整体指标取自中期报告表 3 和表 4。
+
+GaussianDreamer 的标准 SDS 视频取自 `gaussiandreamer_ori/outputs/gs_output/<任务>/save/it1200-test.mp4`，VPA-SDS 视频取自 `gaussiandreamer/outputs/gaussiandreamer_add_va_tsds/<任务>/save/o_it2400-test.mp4`。`comparative_validation/gaussiandreamer-runs.json` 记录每组原始任务和两种方法的提示词。部分 VPA-SDS 提示词带有 `8k, ultra-detailed` 后缀。
 
 点云预览在完整 PLY 的外表面体素上均匀取样，保留三个坐标轴方向的最外点，每个样例最多 16,000 点。采样 PLY 保留原始坐标，并从完整资产的颜色系数还原 RGB。更换 `gsply` 中的完整 PLY 后，可在安装了 NumPy 和 SciPy 的环境中运行 `python sample_display_video/build_previews.py` 重新生成采样 PLY 及旧版页面使用的 `previews`。缺少本地完整 PLY 时，旧下载接口可通过服务器的 `--archive` 参数读取原档案。
 
