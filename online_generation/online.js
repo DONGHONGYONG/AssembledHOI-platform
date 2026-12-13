@@ -75,7 +75,7 @@ export function mount(container) {
             <span id="generation-time"></span>
           </div>
           <input type="range" min="0" max="${duration}" value="0" id="generation-bar"
-            aria-label="生成回放时间轴" aria-describedby="generation-hint" disabled>
+            aria-label="生成预览时间轴" aria-describedby="generation-hint" disabled>
           <div class="generation-actions">
             <p id="generation-hint" class="note"></p>
             <button id="generation-evaluate" class="button secondary" type="button"
