@@ -24,7 +24,9 @@ GPU 任务的 CLIP 评估沿用 GaussianDreamer 的 `threestudio/systems/multi_v
 | `sample_display_video` | `video_and_gsply` 存放原始视频。`video_and_gsply/gsply` 存放与视频同名的完整 PLY 副本，以及文件名带 `_preview.ply` 的采样点云。采样点云由同目录的完整 PLY 生成，用于浏览器拖拽预览。 |
 | `comparative_validation` | `media/AssembledHOI` 中的 10 组对照视频，`media/GaussianDreamer` 中的 20 组对照视频，以及报告表 3、表 4 的整体实验指标。 |
 
-在线生成页面只提供 `riding a horse` 和 `riding a motorcycle`。第 1 至 24 分钟依次显示原始实验 `save/o_it100-0.png` 至 `save/o_it2400-0.png`，第 25 分钟并排显示原始与 aldobe 两份 `save/o_it2400-test.mp4` 并开放回看。1×、5× 和 10× 分别耗时 25、5 和 2.5 分钟。中途调整倍速会保留当前进度。同一标签页刷新可继续正在进行的回放。
+在线生成页面只提供 `riding a horse` 和 `riding a motorcycle`。第 1 至 24 分钟依次显示原始实验 `save/o_it100-0.png` 至 `save/o_it2400-0.png`，第 25 分钟并排显示原始与 aldobe 两份 `save/o_it2400-test.mp4` 并开放回看。1×、5×、10× 和 25× 分别耗时 25、5、2.5 和 1 分钟。中途调整倍速会保留当前进度。同一标签页刷新可继续正在进行的回放。
+
+两段视频就绪后，点击「分数评估」可查看对比验证中同一场景的标准 SDS 和 VPA-SDS 分数。页面按场景名读取 `comparative_validation/assembledhoi-runs.json` 中的 `metrics.clip_score`，不对 aldobe 视频评分。缺少对应记录时显示「该场景暂无对比数据」。
 
 `online_generation/online.js` 记录两组素材的目录和文本。骑马使用实验 `configs/parsed.yaml` 中的短语和研究项目 `load/prompt.json` 中对应的交互描述，骑摩托车使用原始实验的 `prompt.txt`。本地训练记录、点云和其他中间文件无需发布。
 

@@ -1,18 +1,15 @@
-// evaluate.py, 120 final PNG views per run, using the same displayed prompt for both columns.
 const recordings = [
   {
     label: "riding a horse",
     prompt: "a man in a plaid shirt and jeans riding a brown horse with a black mane, 8k, ultra-detailed",
     original: "riding_a_horse@20250813-221029",
     aldobe: "riding_a_horse@20261213-040715",
-    clipScore: [0.3759, 0.3743],
   },
   {
     label: "riding a motorcycle",
     prompt: "a young man wearing a plaid shirt and jeans riding a motorcycle, 8k, ultra-detailed",
     original: "riding_a_motorcycle@20250817-053615",
     aldobe: "riding_a_motorcycle@20260309-024350",
-    clipScore: [0.3515, 0.3562],
   },
 ];
 
@@ -39,10 +36,15 @@ export function mount(container) {
         <label><input type="radio" name="speed" value="1" checked><span>1×<small>25 分钟</small></span></label>
         <label><input type="radio" name="speed" value="5"><span>5×<small>5 分钟</small></span></label>
         <label><input type="radio" name="speed" value="10"><span>10×<small>2.5 分钟</small></span></label>
+        <label><input type="radio" name="speed" value="25"><span>25×<small>1 分钟</small></span></label>
       </fieldset>
       <button id="generation-submit" type="submit" class="button primary">提交生成 <span aria-hidden="true">→</span></button>
       <button id="generation-stop" type="button" class="button secondary" hidden>结束生成</button>
       <p class="note">回放预先保存的生成过程，可随时调整倍速。</p>
+      <section class="generation-explanation">
+        <h3>指标评估</h3>
+        <p class="note"><strong lang="en">CLIP Score ↑</strong> 衡量渲染图像与提示文本的语义一致性。对比实验取 120 个视角的平均分。分数越高，图像内容与文本描述越吻合。</p>
+      </section>
     </form>
     <section class="panel generation-output" aria-labelledby="generation-preview-title">
       <div class="generation-heading">
@@ -82,9 +84,12 @@ export function mount(container) {
     </section>
     <div class="panel table-wrap" id="generation-metrics" hidden>
       <table>
-        <caption>当前场景指标</caption>
-        <thead><tr><th scope="col">指标</th><th scope="col">原始结果</th><th scope="col">aldobe 化</th></tr></thead>
-        <tbody><tr><th scope="row">CLIP Score ↑</th><td></td><td></td></tr></tbody>
+        <caption>当前场景指标 · AssembledHOI 对比验证</caption>
+        <thead><tr><th scope="col">指标</th><th scope="col">标准 SDS</th><th scope="col">VPA-SDS</th></tr></thead>
+        <tbody>
+          <tr id="generation-scores"><th scope="row">CLIP Score ↑</th><td></td><td></td></tr>
+          <tr id="generation-no-scores" hidden><td colspan="3"></td></tr>
+        </tbody>
       </table>
     </div>`;
 
@@ -97,6 +102,9 @@ export function mount(container) {
   const [original, aldobe] = videos;
   const evaluate = get("evaluate");
   const metrics = get("metrics");
+  const comparison = fetch("./comparative_validation/assembledhoi-runs.json")
+    .then(response => response.ok ? response.json() : null)
+    .catch(() => null);
   const nextFrame = new Image();
   let run = null;
   let timer;
@@ -115,12 +123,21 @@ export function mount(container) {
   }
 
   for (const video of videos) video.addEventListener("canplay", updateEvaluation);
-  evaluate.addEventListener("click", () => {
-    const scores = selected().clipScore;
-    metrics.querySelectorAll("td").forEach((cell, index) => {
-      cell.textContent = scores[index].toFixed(4);
-      cell.classList.toggle("metric-best", scores[index] > scores[1 - index]);
-    });
+  evaluate.addEventListener("click", async () => {
+    const runs = await comparison;
+    if (evaluate.hidden) return;
+    const scene = selected().original.split("@")[0];
+    const scores = runs?.[scene]?.metrics?.clip_score;
+    get("scores").hidden = !scores;
+    get("no-scores").hidden = Boolean(scores);
+    if (scores) {
+      get("scores").querySelectorAll("td").forEach((cell, index) => {
+        cell.textContent = scores[index].toFixed(4);
+        cell.classList.toggle("metric-best", scores[index] > scores[1 - index]);
+      });
+    } else {
+      get("no-scores").querySelector("td").textContent = runs ? "该场景暂无对比数据" : "对比数据加载失败，请刷新页面重试";
+    }
     metrics.hidden = !metrics.hidden;
     evaluate.setAttribute("aria-expanded", String(!metrics.hidden));
     if (!metrics.hidden) metrics.scrollIntoView({ block: "nearest" });
