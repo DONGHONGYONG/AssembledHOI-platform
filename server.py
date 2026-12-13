@@ -14,7 +14,6 @@ from online_generation.jobs import GenerationJobs
 
 
 ROOT = Path(__file__).resolve().parent
-REPORT = "基于2D先验的零样本人物交互生成算法.pdf"
 SAMPLE_ASSETS = json.loads((ROOT / "sample_display_video/assets.json").read_text())
 SAMPLE_PLY_DIR = ROOT / "sample_display_video/video_and_gsply/gsply"
 PUBLIC_MODULES = {
@@ -70,7 +69,7 @@ class PlatformHandler(BaseHTTPRequestHandler):
             if len(parts) == 5 and parts[3] == "preview":
                 return self.send_file(self.server.jobs.file(job, "preview", parts[4]))
             return self.send_error(HTTPStatus.NOT_FOUND)
-        if path in {"", "index.html", REPORT}:
+        if path in {"", "index.html"}:
             return self.send_file(ROOT / (path or "index.html"))
         allowed = PUBLIC_MODULES.get(parts[0], set())
         if len(parts) > 1 and Path(parts[-1]).suffix in allowed and not any(part.startswith(".") for part in parts):
