@@ -6,30 +6,6 @@ const pages = {
 };
 
 const loading = new Map();
-const video = document.querySelector("#hero-video");
-const play = document.querySelector("#hero-play");
-
-play.addEventListener("click", async () => {
-  if (!video.paused) {
-    video.pause();
-    return;
-  }
-  if (!video.getAttribute("src")) video.src = "./sample_display_video/video_and_gsply/riding_a_horse.mp4";
-  if (video.error) video.load();
-  await video.play().catch(() => {
-    play.title = "加载失败，请重试";
-  });
-});
-
-function updateHeroControl() {
-  const label = video.paused ? "播放骑马样例" : "暂停骑马样例";
-  play.textContent = video.paused ? "▶" : "Ⅱ";
-  play.setAttribute("aria-label", label);
-  play.title = label;
-}
-
-video.addEventListener("play", updateHeroControl);
-video.addEventListener("pause", updateHeroControl);
 
 function route(focus = false) {
   const key = location.hash.slice(1);
@@ -41,7 +17,6 @@ function route(focus = false) {
     if (name === page) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
-  if (page !== "overview") video.pause();
   for (const media of document.querySelectorAll(".view[hidden] video")) media.pause();
   const load = pages[page];
   if (load && !loading.has(page)) {

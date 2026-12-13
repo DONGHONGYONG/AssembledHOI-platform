@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent
 SAMPLE_ASSETS = json.loads((ROOT / "sample_display_video/assets.json").read_text())
 SAMPLE_PLY_DIR = ROOT / "sample_display_video/video_and_gsply/gsply"
 PUBLIC_MODULES = {
-    "shared": {".js", ".css", ".json", ".woff2", ".txt", ".pdf"},
+    "shared": {".js", ".css", ".json", ".woff2", ".txt", ".pdf", ".webp"},
     "sample_display_video": {".js", ".mp4", ".webp", ".bin"},
     "comparative_validation": {".js", ".mp4", ".webp", ".json"},
     "online_generation": {".js", ".json"},
