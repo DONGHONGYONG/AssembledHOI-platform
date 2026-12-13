@@ -1,15 +1,18 @@
+// evaluate.py, 120 final PNG views per run, using the same displayed prompt for both columns.
 const recordings = [
   {
     label: "riding a horse",
     prompt: "a man in a plaid shirt and jeans riding a brown horse with a black mane, 8k, ultra-detailed",
     original: "riding_a_horse@20250813-221029",
     aldobe: "riding_a_horse@20261213-040715",
+    clipScore: [0.3759, 0.3743],
   },
   {
     label: "riding a motorcycle",
     prompt: "a young man wearing a plaid shirt and jeans riding a motorcycle, 8k, ultra-detailed",
     original: "riding_a_motorcycle@20250817-053615",
     aldobe: "riding_a_motorcycle@20260309-024350",
+    clipScore: [0.3515, 0.3562],
   },
 ];
 
@@ -38,7 +41,7 @@ export function mount(container) {
         <label><input type="radio" name="speed" value="10"><span>10×<small>2.5 分钟</small></span></label>
       </fieldset>
       <button id="generation-submit" type="submit" class="button primary">提交生成 <span aria-hidden="true">→</span></button>
-      <button id="generation-stop" type="button" class="button secondary" hidden>结束回放</button>
+      <button id="generation-stop" type="button" class="button secondary" hidden>结束生成</button>
       <p class="note">回放预先保存的生成过程，可随时调整倍速。</p>
     </form>
     <section class="panel generation-output" aria-labelledby="generation-preview-title">
@@ -69,10 +72,21 @@ export function mount(container) {
           </div>
           <input type="range" min="0" max="${duration}" value="0" id="generation-bar"
             aria-label="生成回放时间轴" aria-describedby="generation-hint" disabled>
-          <p id="generation-hint" class="note"></p>
+          <div class="generation-actions">
+            <p id="generation-hint" class="note"></p>
+            <button id="generation-evaluate" class="button secondary" type="button"
+              aria-expanded="false" aria-controls="generation-metrics" hidden>分数评估</button>
+          </div>
         </div>
       </div>
-    </section>`;
+    </section>
+    <div class="panel table-wrap" id="generation-metrics" hidden>
+      <table>
+        <caption>当前场景指标</caption>
+        <thead><tr><th scope="col">指标</th><th scope="col">原始结果</th><th scope="col">aldobe 化</th></tr></thead>
+        <tbody><tr><th scope="row">CLIP Score ↑</th><td></td><td></td></tr></tbody>
+      </table>
+    </div>`;
 
   const get = id => container.querySelector(`#generation-${id}`);
   const form = container.querySelector("form");
@@ -81,6 +95,8 @@ export function mount(container) {
   const frame = get("frame");
   const videos = container.querySelectorAll("video");
   const [original, aldobe] = videos;
+  const evaluate = get("evaluate");
+  const metrics = get("metrics");
   const nextFrame = new Image();
   let run = null;
   let timer;
@@ -89,6 +105,26 @@ export function mount(container) {
   for (const scene of recordings) preset.add(new Option(scene.label, scene.original));
   const selected = () => recordings[preset.selectedIndex];
   const imagePath = minute => `${root}/${selected().original}/save/o_it${minute * 100}-0.png`;
+
+  function updateEvaluation() {
+    evaluate.hidden = shownMinute !== minutes || original.readyState < 2 || aldobe.readyState < 2;
+    if (evaluate.hidden) {
+      metrics.hidden = true;
+      evaluate.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  for (const video of videos) video.addEventListener("canplay", updateEvaluation);
+  evaluate.addEventListener("click", () => {
+    const scores = selected().clipScore;
+    metrics.querySelectorAll("td").forEach((cell, index) => {
+      cell.textContent = scores[index].toFixed(4);
+      cell.classList.toggle("metric-best", scores[index] > scores[1 - index]);
+    });
+    metrics.hidden = !metrics.hidden;
+    evaluate.setAttribute("aria-expanded", String(!metrics.hidden));
+    if (!metrics.hidden) metrics.scrollIntoView({ block: "nearest" });
+  });
 
   function setRunning(active) {
     preset.disabled = active;
@@ -101,6 +137,7 @@ export function mount(container) {
     run = null;
     sessionStorage.removeItem(storageKey);
     shownMinute = -1;
+    updateEvaluation();
     for (const video of videos) {
       video.pause();
       video.removeAttribute("src");
@@ -150,6 +187,7 @@ export function mount(container) {
       get("step").textContent = minute ? `第 ${minute * 100} 步 · ${minute} / 24` : "等待首次迭代预览";
       if (run && minute < minutes - 1) nextFrame.src = imagePath(minute + 1);
     }
+    updateEvaluation();
   }
 
   function display(seconds) {

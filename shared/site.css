@@ -185,8 +185,8 @@ dialog::backdrop { background: #0d1713bf; }
   .comparison-result { padding: 4px; }
   .comparison-result figcaption { font-size: 12px; }
 }
-.online-layout { display: grid; grid-template-columns: minmax(250px, .75fr) minmax(0, 1.8fr); gap: 18px; align-items: start; }
-.generation-form { display: grid; gap: 10px; }
+.online-layout { display: grid; grid-template-columns: minmax(250px, .75fr) minmax(0, 1.8fr); gap: 18px; }
+.generation-form { display: grid; gap: 10px; align-content: space-between; }
 .generation-form h2 { margin-bottom: 0; }
 .generation-form label, .generation-speed legend { color: var(--muted); font-size: 13px; }
 .generation-form .button { justify-self: start; }
@@ -213,6 +213,10 @@ dialog::backdrop { background: #0d1713bf; }
 #generation-progress { margin-top: 16px; font-variant-numeric: tabular-nums; }
 .generation-readout { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 14px; font-weight: 600; }
 #generation-time { color: var(--green); }
+.generation-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+#generation-evaluate[aria-expanded="true"] { background: var(--wash); }
+#generation-metrics { grid-column: 1 / -1; }
+#generation-metrics caption { text-align: left; color: var(--muted); font-size: 13px; padding-bottom: 6px; }
 #generation-bar {
   display: block; appearance: none; width: 100%; margin: 3px 0; height: 26px; cursor: pointer;
   --track: linear-gradient(to right, var(--green) var(--played), var(--line) var(--played)) center / 100% 5px no-repeat;
@@ -229,6 +233,8 @@ dialog::backdrop { background: #0d1713bf; }
   .online-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }
 @media (max-width: 550px) {
+  #generation-metrics table { min-width: 0; font-size: 13px; }
+  #generation-metrics :is(th, td) { padding: 8px 4px; }
   .generation-pair { grid-template-columns: minmax(0, 1fr) 62px minmax(0, 1fr); }
   .generation-arrow { font-size: 11px; }
   .generation-pair .media-error { font-size: 12px; padding: 6px; }
