@@ -71,6 +71,10 @@ class PlatformHandler(BaseHTTPRequestHandler):
             return self.send_error(HTTPStatus.NOT_FOUND)
         if path in {"", "index.html"}:
             return self.send_file(ROOT / (path or "index.html"))
+        if parts[:2] == ["online_generation", "pre_generation_visiualization"]:
+            if re.fullmatch(r"(?:aldobe/)?riding_a_\w+@\d+-\d+/save/o_it(?:\d+-0\.png|2400-test\.mp4)", "/".join(parts[2:])):
+                return self.send_file(inside(ROOT / parts[0] / parts[1], "/".join(parts[2:])))
+            return self.send_error(HTTPStatus.NOT_FOUND)
         allowed = PUBLIC_MODULES.get(parts[0], set())
         if len(parts) > 1 and Path(parts[-1]).suffix in allowed and not any(part.startswith(".") for part in parts):
             return self.send_file(inside(ROOT / parts[0], "/".join(parts[1:])))

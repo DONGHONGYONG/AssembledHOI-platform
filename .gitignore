@@ -2,3 +2,9 @@ __pycache__/
 online_generation/.runs/
 /sample_display_video/video_and_gsply/gsply/*.ply
 !/sample_display_video/video_and_gsply/gsply/*_preview.ply
+
+# Publish only the original iteration frames and the two sets of final videos.
+/online_generation/pre_generation_visiualization/**/*
+!/online_generation/pre_generation_visiualization/**/
+!/online_generation/pre_generation_visiualization/riding_a_*/save/o_it*-0.png
+!/online_generation/pre_generation_visiualization/**/riding_a_*/save/o_it2400-test.mp4
