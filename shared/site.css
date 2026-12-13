@@ -127,7 +127,7 @@ dialog::backdrop { background: #0d1713bf; }
   .hero h1 { margin-bottom: 14px; font-size: min(clamp(38px, 8.3vw, 55px), 10.5cqi); }
   .hero-actions { margin-top: 20px; }
   .hero-scene { container-type: normal; width: min(100%, 380px); justify-self: center; }
-  .hero-scene img { width: 100%; height: auto; }
+  .hero-scene img { width: 100%; height: auto; aspect-ratio: 4 / 3; }
   .module-section { padding-block: 20px 31px; }
   .module-grid { grid-template-columns: 1fr; gap: 9px; }
   .module-card { padding: 15px 17px; }
