@@ -45,7 +45,7 @@ export function mount(container) {
       <section class="generation-explanation">
         <h3>指标评估</h3>
         <p class="note"><strong lang="en">CLIP Score ↑</strong> 衡量渲染图像与提示文本的语义一致性。对比实验取 120 个视角的平均分。分数越高，图像内容与文本描述越吻合。</p>
-        <p class="note generation-method"><strong>注</strong>　AssembledHOI 采用标准 SDS 生成原始场景。</p>
+        <p class="note generation-method"><strong>注：</strong>当前模型为 AssembledHOI，采用标准 SDS 生成原始场景。aldobe 化仅用于去除场景中的曝光效果，不涉及 VPA-SDS 采样。</p>
       </section>
     </form>
     <section class="panel generation-output" aria-labelledby="generation-preview-title">
