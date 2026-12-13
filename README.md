@@ -26,7 +26,7 @@ GPU 任务的 CLIP 评估沿用 GaussianDreamer 的 `threestudio/systems/multi_v
 
 在线生成页面只提供 `riding a horse` 和 `riding a motorcycle`。第 1 至 24 分钟依次显示原始实验 `save/o_it100-0.png` 至 `save/o_it2400-0.png`，第 25 分钟并排显示原始与 aldobe 两份 `save/o_it2400-test.mp4` 并开放回看。1×、5×、10× 和 25× 分别耗时 25、5、2.5 和 1 分钟。中途调整倍速会保留当前进度。同一标签页刷新可继续正在进行的回放。
 
-两段视频就绪后，点击「分数评估」可查看对比验证中同一场景的标准 SDS 和 VPA-SDS 分数。页面按场景名读取 `comparative_validation/assembledhoi-runs.json` 中的 `metrics.clip_score`，不对 aldobe 视频评分。缺少对应记录时显示「该场景暂无对比数据」。
+两段视频就绪后，点击「分数评估」可查看同一场景的标准 SDS 和 VPA-SDS 分数，不对 aldobe 视频评分。页面按场景名优先读取 `comparative_validation/assembledhoi-runs.json` 中的 `metrics.clip_score`。骑摩托车尚未收录在对比验证中，使用 `online_generation/online.js` 中单独提供的补充实验数据。
 
 `online_generation/online.js` 记录两组素材的目录和文本。骑马使用实验 `configs/parsed.yaml` 中的短语和研究项目 `load/prompt.json` 中对应的交互描述，骑摩托车使用原始实验的 `prompt.txt`。本地训练记录、点云和其他中间文件无需发布。
 

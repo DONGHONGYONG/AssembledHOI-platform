@@ -10,6 +10,8 @@ const recordings = [
     prompt: "a young man wearing a plaid shirt and jeans riding a motorcycle, 8k, ultra-detailed",
     original: "riding_a_motorcycle@20250817-053615",
     aldobe: "riding_a_motorcycle@20260309-024350",
+    // Supplied CLIP scores in comparison order: standard SDS, VPA-SDS.
+    suppliedScores: [0.3557, 0.3788],
   },
 ];
 
@@ -84,7 +86,7 @@ export function mount(container) {
     </section>
     <div class="panel table-wrap" id="generation-metrics" hidden>
       <table>
-        <caption>当前场景指标 · AssembledHOI 对比验证</caption>
+        <caption>当前场景指标 · AssembledHOI <span id="generation-source"></span></caption>
         <thead><tr><th scope="col">指标</th><th scope="col">标准 SDS</th><th scope="col">VPA-SDS</th></tr></thead>
         <tbody>
           <tr id="generation-scores"><th scope="row">CLIP Score ↑</th><td></td><td></td></tr>
@@ -127,7 +129,9 @@ export function mount(container) {
     const runs = await comparison;
     if (evaluate.hidden) return;
     const scene = selected().original.split("@")[0];
-    const scores = runs?.[scene]?.metrics?.clip_score;
+    const comparisonScores = runs?.[scene]?.metrics?.clip_score;
+    const scores = comparisonScores ?? selected().suppliedScores;
+    get("source").textContent = !comparisonScores && scores ? "补充实验数据" : "对比验证";
     get("scores").hidden = !scores;
     get("no-scores").hidden = Boolean(scores);
     if (scores) {
