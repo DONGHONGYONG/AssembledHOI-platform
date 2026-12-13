@@ -64,9 +64,8 @@ nav a[aria-current]::after { content: ""; position: absolute; inset: auto 0 0; h
 .primary { background: var(--green-dark); color: #fff; }
 .primary:hover:not(:disabled) { background: #39614b; }
 .secondary { color: var(--green-dark); background: var(--white); border-color: #cfd9ce; }
-.hero-scene { min-width: 0; position: relative; overflow: hidden; border-radius: 12px; background: #182d21; border: 1px solid #20392d; }
-.hero-scene img { display: block; width: 100%; height: auto; }
-.hero-scene figcaption { position: absolute; bottom: 12px; inset-inline-start: 12px; padding: 4px 8px; border-radius: 4px; background: #122119df; color: #f1f5e9; font-size: 12px; }
+.hero-scene { align-self: stretch; contain: size; display: flex; align-items: center; justify-content: center; }
+.hero-scene img { width: auto; height: auto; max-width: 100%; max-height: 100%; border-radius: 12px; }
 .module-section { border-top: 1px solid var(--line); background: var(--white); padding-block: 32px 50px; }
 .section-bar { margin-bottom: 18px; font-size: 30px; font-weight: 650; letter-spacing: -.045em; }
 .breadcrumb:hover { color: var(--green-dark); text-decoration: underline; }
@@ -121,7 +120,7 @@ dialog::backdrop { background: #0d1713bf; }
   .hero { grid-template-columns: 1fr; gap: 28px; padding-block: 32px; }
   .hero h1 { margin-bottom: 14px; font-size: min(clamp(38px, 8.3vw, 55px), 10.5cqi); }
   .hero-actions { margin-top: 20px; }
-  .hero-scene { width: min(100%, 548px); }
+  .hero-scene { contain: none; width: min(100%, 380px); justify-self: center; }
   .module-section { padding-block: 20px 31px; }
   .module-grid { grid-template-columns: 1fr; gap: 9px; }
   .module-card { padding: 15px 17px; }
