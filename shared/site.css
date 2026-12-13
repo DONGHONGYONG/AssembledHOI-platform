@@ -186,15 +186,15 @@ dialog::backdrop { background: #0d1713bf; }
   .comparison-result figcaption { font-size: 12px; }
 }
 .online-layout { display: grid; grid-template-columns: minmax(250px, .75fr) minmax(0, 1.8fr); gap: 18px; }
-.generation-form { display: grid; gap: 10px; align-content: space-between; }
+.generation-form { display: grid; gap: 10px; align-content: start; }
 .generation-form h2 { margin-bottom: 0; }
-.generation-form label, .generation-speed legend { color: var(--muted); font-size: 13px; }
+.generation-form label, .generation-speed legend, .generation-explanation h3 { color: var(--muted); font-size: 13px; }
 .generation-form .button { justify-self: start; }
-.generation-explanation { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 6px; }
-.generation-explanation h3 { font-size: 19px; font-weight: 650; margin-bottom: 6px; }
+.generation-explanation { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 4px; }
+.generation-explanation h3 { font-family: inherit; font-weight: inherit; margin-bottom: 6px; }
 .generation-explanation strong { color: var(--green-dark); }
 .conditioning { color: var(--muted); font: italic 15px/1.55 Georgia, serif; overflow-wrap: anywhere; }
-.generation-speed { display: grid; grid-template-columns: repeat(4, 1fr); min-width: 0; margin: 8px 0; padding: 0; border: 0; gap: 6px; }
+.generation-speed { display: grid; grid-template-columns: repeat(4, 1fr); min-width: 0; margin: 4px 0; padding: 0; border: 0; gap: 6px; }
 .generation-speed legend { padding: 0; margin-bottom: 7px; }
 .generation-speed label { position: relative; cursor: pointer; }
 .generation-speed input { position: absolute; width: 1px; height: 1px; opacity: 0; }
@@ -234,6 +234,10 @@ dialog::backdrop { background: #0d1713bf; }
 #generation-bar:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
 #generation-bar::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--green); border: 2px solid var(--white); box-shadow: 0 0 0 1px var(--green); }
 #generation-bar::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: var(--green); border: 2px solid var(--white); box-shadow: 0 0 0 1px var(--green); }
+@media (min-width: 901px) {
+  /* Reserve space for both square videos and the timeline before submission. */
+  .generation-output { min-height: 558px; }
+}
 @media (max-width: 900px) {
   .online-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }

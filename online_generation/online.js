@@ -42,7 +42,6 @@ export function mount(container) {
       </fieldset>
       <button id="generation-submit" type="submit" class="button primary">提交生成 <span aria-hidden="true">→</span></button>
       <button id="generation-stop" type="button" class="button secondary" hidden>结束生成</button>
-      <p class="note">回放预先保存的生成过程，可随时调整倍速。</p>
       <section class="generation-explanation">
         <h3>指标评估</h3>
         <p class="note"><strong lang="en">CLIP Score ↑</strong> 衡量渲染图像与提示文本的语义一致性。对比实验取 120 个视角的平均分。分数越高，图像内容与文本描述越吻合。</p>
