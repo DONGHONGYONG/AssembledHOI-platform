@@ -20,9 +20,9 @@ GPU 任务的 CLIP 评估沿用 GaussianDreamer 的 `threestudio/systems/multi_v
 | --- | --- |
 | `online_generation` | `pre_generation_visiualization` 存放骑马与骑摩托车的迭代图和原始视频，`aldobe` 子目录存放配对视频。 |
 | `sample_display_video` | `video_and_gsply` 存放原始视频。`video_and_gsply/gsply` 存放与视频同名的完整 PLY 副本，以及文件名带 `_preview.ply` 的采样点云。采样点云由同目录的完整 PLY 生成，用于浏览器拖拽预览。 |
-| `comparative_validation` | `media/AssembledHOI` 中的 10 组对照视频，`media/GaussianDreamer` 中的 20 组对照视频，以及报告表 3、表 4 的整体实验指标。 |
+| `comparative_validation` | `media/AssembledHOI` 中的 10 组对照视频，`media/GaussianDreamer` 中的 20 组对照视频，以及整体实验指标。 |
 
-在线预览页面只提供 `riding a horse` 和 `riding a motorcycle`。第 1 至 24 分钟依次显示原始实验 `save/o_it100-0.png` 至 `save/o_it2400-0.png`，第 25 分钟并排显示原始与 aldobe 两份 `save/o_it2400-test.mp4` 并开放回看。1×、5×、10× 和 25× 分别耗时 25、5、2.5 和 1 分钟。中途调整倍速会保留当前进度。同一标签页刷新可继续正在进行的预览。
+<!-- 在线预览页面只提供 `riding a horse` 和 `riding a motorcycle`。第 1 至 24 分钟依次显示原始实验 `save/o_it100-0.png` 至 `save/o_it2400-0.png`，第 25 分钟并排显示原始与 aldobe 两份 `save/o_it2400-test.mp4` 并开放回看。1×、5×、10× 和 25× 分别耗时 25、5、2.5 和 1 分钟。中途调整倍速会保留当前进度。同一标签页刷新可继续正在进行的预览。
 
 两段视频就绪后，点击「分数评估」可查看同一场景的标准 SDS 和 VPA-SDS 分数，不对 aldobe 视频评分。页面按场景名优先读取 `comparative_validation/assembledhoi-runs.json` 中的 `metrics.clip_score`。骑摩托车尚未收录在对比验证中，使用 `online_generation/online.js` 中单独提供的补充实验数据。
 
@@ -32,7 +32,7 @@ AssembledHOI 的离线对照由 `gaussiandreamer/outputs/adoble_va_tsds_true_and
 
 GaussianDreamer 的标准 SDS 视频取自 `gaussiandreamer_ori/outputs/gs_output/<任务>/save/it1200-test.mp4`，VPA-SDS 视频取自 `gaussiandreamer/outputs/gaussiandreamer_add_va_tsds/<任务>/save/o_it2400-test.mp4`。两种方法均执行 1,200 步优化。VPA-SDS 从全局步数 1,200 开始计数，完成后保存的文件名含 `it2400`。`comparative_validation/gaussiandreamer-runs.json` 记录每组原始任务、提示词和逐场景指标。单物体显示 `single_obj_quality`，角色显示 CLIP Score。摩托车的评分来自 `gaussiandreamer_ori/outputs/result/single_obj` 中的评估结果文件。逐场景分数均按标准 SDS、VPA-SDS 排列。
 
-点云预览在完整 PLY 的外表面体素上均匀取样，保留三个坐标轴方向的最外点，每个样例最多 16,000 点。采样 PLY 保留原始坐标，并从完整资产的颜色系数还原 RGB。更换 `gsply` 中的完整 PLY 后，可在安装了 NumPy 和 SciPy 的环境中运行 `python sample_display_video/build_previews.py` 重新生成采样 PLY 及旧版页面使用的 `previews`。缺少本地完整 PLY 时，旧下载接口可通过服务器的 `--archive` 参数读取原档案。
+点云预览在完整 PLY 的外表面体素上均匀取样，保留三个坐标轴方向的最外点，每个样例最多 16,000 点。采样 PLY 保留原始坐标，并从完整资产的颜色系数还原 RGB。更换 `gsply` 中的完整 PLY 后，可在安装了 NumPy 和 SciPy 的环境中运行 `python sample_display_video/build_previews.py` 重新生成采样 PLY 及旧版页面使用的 `previews`。缺少本地完整 PLY 时，旧下载接口可通过服务器的 `--archive` 参数读取原档案。 -->
 
 
 ## GitHub 发布
